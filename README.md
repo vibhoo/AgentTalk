@@ -9,6 +9,12 @@ A Google Talk-inspired messenger for macOS. Double-click a teammate, choose a pr
 
 All three teammates use your local Codex CLI sign-in. Each has a separate conversation and project folder. This is an experimental desktop app built with Tauri, Rust, and plain JavaScript.
 
+## Download for macOS
+
+[Download AgentTalk v0.1.0 for Apple Silicon](https://github.com/vibhoo/AgentTalk/releases/download/v0.1.0/AgentTalk-0.1.0-macOS-arm64.zip) (M-series Macs). Unzip the download, drag **AgentTalk.app** into Applications, then [connect your teammates](#connect-your-teammates).
+
+This experimental build is ad hoc signed and has no Apple notarization. macOS may block the first launch. See the [release notes](https://github.com/vibhoo/AgentTalk/releases/tag/v0.1.0) for the checksum and first-launch guidance.
+
 ## Build and run on macOS
 
 Install these tools first.
