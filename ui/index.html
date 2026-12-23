@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AgentTalk</title>
+<link rel="stylesheet" href="style.css">
+<body class="roster">
+<header>
+<h1><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 2C7 2 1 7 1 15c0 4 2 8 6 10l-2 6 9-3C24 29 31 23 31 15S25 2 16 2Z"/><path stroke="white" stroke-width="3.6" stroke-linecap="round" d="M9 15h.1m6.9 0h.1m6.9 0h.1"/></svg>Agent<span>T</span><span>a</span><span>l</span><span>k</span></h1>
+<nav>
+<button id="help" aria-label="Help" title="Help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"/></svg></button>
+<button id="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg></button>
+</nav>
+</header>
+<div class="profile">
+<div class="person"><i class="dot"></i><span id="name">Me</span></div>
+<button id="mood" title="Change status">Available</button>
+<img src="me.svg" alt="">
+</div>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="Search by name or role" aria-label="Search contacts"></label>
+<section class="list" aria-label="Contacts">
+<h2 id="teamTitle">Teammates</h2>
+<button id="alex" class="buddy">
+<span class="person"></span><span class="role"></span><small id="alex-status" class="presence" aria-live="polite">Checking…</small>
+<span class="avatar" aria-hidden="true"></span>
+</button>
+<button id="maya" class="buddy">
+<span class="person"></span><span class="role"></span><small id="maya-status" class="presence" aria-live="polite">Checking…</small>
+<span class="avatar" aria-hidden="true"></span>
+</button>
+<button id="sam" class="buddy">
+<span class="person"></span><span class="role"></span><small id="sam-status" class="presence" aria-live="polite">Checking…</small>
+<span class="avatar" aria-hidden="true"></span>
+</button>
+<h2 id="providers">Other providers</h2>
+<button id="claude" class="buddy">
+<span class="person">Claude</span><span class="role">Anthropic</span><small id="claude-status" class="presence" aria-live="polite">Checking…</small>
+<img src="claude.svg" alt="">
+</button>
+<button id="gemini" class="buddy">
+<span class="person">Gemini</span><span class="role">Google</span><small id="gemini-status" class="presence" aria-live="polite">Checking…</small>
+<img src="gemini.svg" alt="">
+</button>
+<p id="empty" hidden>No matches. Try a name or role.</p>
+</section>
+<footer><button id="open">Chat</button><button id="view" aria-pressed="false" title="Toggle compact view">Compact view</button><span id="error" role="alert"></span></footer>
+<dialog id="connection">
+<form id="credentials" autocomplete="off">
+<strong id="provider"></strong>
+<p id="details"></p>
+<button type="button" id="getkey">Get API key ↗</button>
+<label id="secret">API key<input type="password" id="key" autocomplete="off" maxlength="1024"></label>
+<p id="problem" role="alert"></p>
+<button type="button" id="back">Cancel</button> <button id="confirm">Connect</button>
+</form>
+</dialog>
+<dialog id="preferences">
+<form method="dialog">
+<label>Display name<input id="username" maxlength="32" required></label>
+<label>Status message<input id="message" maxlength="60" placeholder="Available"></label>
+<button type="button" id="cancel">Cancel</button> <button>Save</button>
+</form>
+</dialog>
+<dialog id="instructions"><form method="dialog"><strong>Using AgentTalk</strong><p>
+Alex, Maya and Sam share your Codex sign-in. Each has a separate conversation and project. Double-click a connected agent to chat. Claude and Gemini support text chat only. For Codex, choose a trusted folder and press Enter to send. Task allows file changes. Close the chat to hide it or close the contact list to quit.</p>
+<p><button>OK</button></p></form></dialog>
+<script src="team.js"></script>
+<script src="contacts.js"></script>
+</body></html>

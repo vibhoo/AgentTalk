@@ -1,0 +1,8 @@
+/src-tauri/target/
+/node_modules/
+/src-tauri/gen/
+
+.DS_Store
+.env
+.env.*
+/docs/handoffs/

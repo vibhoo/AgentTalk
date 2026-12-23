@@ -1,0 +1,87 @@
+{
+  "productName": "AgentTalk",
+  "identifier": "com.vibhoo.agenttalk",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "AgentTalk",
+        "width": 308,
+        "height": 570,
+        "minWidth": 274,
+        "minHeight": 325
+      },
+      {
+        "label": "alex",
+        "url": "chat.html",
+        "visible": false,
+        "focus": false,
+        "title": "Alex \u2014 Developer",
+        "width": 414,
+        "height": 410,
+        "minWidth": 340,
+        "minHeight": 304
+      },
+      {
+        "label": "maya",
+        "url": "chat.html",
+        "visible": false,
+        "focus": false,
+        "title": "Maya \u2014 Designer",
+        "width": 414,
+        "height": 410,
+        "minWidth": 340,
+        "minHeight": 304
+      },
+      {
+        "label": "sam",
+        "url": "chat.html",
+        "visible": false,
+        "focus": false,
+        "title": "Sam \u2014 Code Reviewer",
+        "width": 414,
+        "height": 410,
+        "minWidth": 340,
+        "minHeight": 304
+      },
+      {
+        "label": "claude",
+        "url": "chat.html",
+        "visible": false,
+        "focus": false,
+        "title": "Claude \u2014 AgentTalk",
+        "width": 414,
+        "height": 410,
+        "minWidth": 340,
+        "minHeight": 304
+      },
+      {
+        "label": "gemini",
+        "url": "chat.html",
+        "visible": false,
+        "focus": false,
+        "title": "Gemini \u2014 AgentTalk",
+        "width": 414,
+        "height": 410,
+        "minWidth": 340,
+        "minHeight": 304
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "icon": [
+      "icons/icon.icns",
+      "icons/icon.png"
+    ],
+    "macOS": {
+      "signingIdentity": "-"
+    }
+  }
+}

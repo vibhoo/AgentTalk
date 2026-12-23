@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Codex — AgentTalk</title>
+<link rel="stylesheet" href="style.css">
+<body class="conversation">
+<header>
+<button id="contact" title="Focus chat or retry login"><span id="chatName">Codex</span><small id="status" aria-live="polite">Checking…</small></button>
+<button id="fresh">New chat</button>
+</header>
+<div class="tools">
+<button id="folder">Choose folder…</button>
+<div class="mode" role="group" aria-label="Access mode"><button type="button" id="chat" aria-pressed="true">Chat</button>
+<button type="button" id="task" aria-pressed="false">Task</button></div>
+</div>
+<label id="reviewOption" hidden><input id="review" type="checkbox"> Ask Sam to review · 2 extra Codex turns</label>
+<section id="log" role="log" aria-label="Conversation"></section>
+<form class="compose"><textarea id="message" aria-label="Message to Codex" aria-describedby="hint" rows="1" maxlength="32000"></textarea>
+<button id="send" disabled>Send</button></form>
+<footer id="hint">Chat uses read-only access.</footer>
+<script src="team.js"></script>
+<script src="app.js"></script>
+</body></html>
