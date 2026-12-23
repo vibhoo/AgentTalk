@@ -1,0 +1,52 @@
+name: Release macOS app
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Test and build
+        run: |
+          rustup update stable
+          rustup default stable
+          npm ci
+          node --test test/*.cjs
+          cargo test --locked --manifest-path src-tauri/Cargo.toml
+          npm run build
+      - name: Package and verify
+        working-directory: src-tauri/target/release/bundle/macos
+        run: |
+          version=$(plutil -extract CFBundleShortVersionString raw AgentTalk.app/Contents/Info.plist)
+          test "v$version" = "$GITHUB_REF_NAME"
+          ditto -c -k --keepParent --norsrc AgentTalk.app "AgentTalk-$version-macOS-arm64.zip"
+          ditto -x -k AgentTalk-*.zip "$RUNNER_TEMP/verify"
+          app="$RUNNER_TEMP/verify/AgentTalk.app"
+          lipo -verify_arch arm64 "$app/Contents/MacOS/agenttalk"
+          codesign --verify --deep --strict "$app"
+          shasum -a 256 AgentTalk-*.zip > SHA256SUMS.txt
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd src-tauri/target/release/bundle/macos
+          gh release create "$GITHUB_REF_NAME" AgentTalk-*.zip SHA256SUMS.txt \
+            --verify-tag --title "AgentTalk $GITHUB_REF_NAME for macOS" --notes-file - <<'NOTES'
+          Chat with Alex, Maya and Sam in separate windows. Assign a coding task to Alex and ask Sam to review the changes.
+
+          **Apple Silicon Macs (M-series)** — Download the AgentTalk ZIP below, unzip it, and drag AgentTalk.app into Applications.
+
+          This experimental build is ad hoc signed and has no Apple notarization. macOS may block first launch. Only if you trust this build, follow [Apple’s instructions for opening an app from an unidentified developer](https://support.apple.com/guide/mac-help/mh40616/mac).
+
+          [Set up the Codex CLI](https://github.com/vibhoo/AgentTalk#connect-your-teammates) to use the team. Task mode can modify files in the project you select.
+          NOTES
